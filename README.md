@@ -58,6 +58,40 @@ On Windows, use an interactive desktop session. Windows support uses the platfor
 
 Use `/computer-use` inside Pi to show the active configuration and where it came from.
 
+## Headless embedding
+
+Native hosts can consume only the execution boundary without registering the
+Pi extension, tools, commands, setup prompts, or UI lifecycle hooks:
+
+```js
+import { createHeadlessComputerUse } from "@injaneity/pi-computer-use/headless";
+
+const computerUse = createHeadlessComputerUse({
+  provider: "prime-optimus",
+});
+
+await computerUse.execute({
+  action: "click",
+  app: "com.apple.TextEdit",
+  x: 400,
+  y: 300,
+});
+
+await computerUse.execute({
+  action: "keyChord",
+  app: "com.apple.TextEdit",
+  key: "s",
+  modifiers: ["command"],
+});
+
+await computerUse.close();
+```
+
+This entry point is macOS-only because its native provider is
+[`prime-optimus`](https://github.com/cloneisyou/prime-optimus). It does not
+import `extensions/computer-use.ts` and therefore does not create or depend on
+Pi UI. The ordinary Pi extension and its Windows backend remain unchanged.
+
 ## Main tools
 
 - `find_roots`
